@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Reward System</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <nav>
+    <h1>Campus Reward System</h1>
+    <div>
+      <button id="connectBtn">Connect Wallet</button>
+      <button id="disconnectBtn" hidden>Disconnect Wallet</button>
+    </div>
+  </nav>
+  <main>
+    <p id="message" role="status">Wallet not connected.</p>
+    <section class="cards">
+      <div class="card"><h2>Wallet address</h2><p id="address">-</p></div>
+      <div class="card"><h2>Network</h2><p id="network">-</p></div>
+      <div class="card"><h2>Token</h2><p id="token">-</p></div>
+      <div class="card"><h2>Total supply</h2><p id="supply">-</p></div>
+      <div class="card"><h2>Your balance</h2><p id="balance">-</p></div>
+    </section>
+    <section class="cards actions">
+      <form class="card" id="transfer"><h2>Transfer CRS</h2><input name="to" placeholder="Receiver address" required><input name="amount" placeholder="Amount (CRS)" required><button>Transfer</button></form>
+      <form class="card" id="lookup"><h2>Check balance</h2><input name="who" placeholder="Wallet address" required><button>Check</button></form>
+      <form class="card" id="approve"><h2>Approve spender</h2><input name="spender" placeholder="Spender address" required><input name="amount" placeholder="Amount (CRS)" required><button>Approve</button></form>
+      <form class="card" id="allowance"><h2>Check allowance</h2><input name="owner" placeholder="Owner address" required><input name="spender" placeholder="Spender address" required><button>Check</button></form>
+      <form class="card" id="transferFrom"><h2>Delegated transfer</h2><input name="owner" placeholder="Owner address" required><input name="to" placeholder="Receiver address" required><input name="amount" placeholder="Amount (CRS)" required><button>Transfer From</button></form>
+      <form class="card" id="revoke"><h2>Revoke allowance</h2><input name="spender" placeholder="Spender address" required><button>Revoke</button></form>
+    </section>
+    <section class="card wide">
+      <h2>Campus Achievement Rewards</h2>
+      <select id="category">
+        <option value="10">Volunteering</option>
+        <option value="20">Academic participation</option>
+        <option value="15">Mentoring</option>
+      </select>
+      <input id="student" placeholder="Student wallet address">
+      <input id="rewardAmount" value="10" placeholder="Reward amount (CRS)">
+      <button id="previewBtn">Preview reward</button>
+      <div id="preview" hidden>
+        <p id="previewText"></p>
+        <button id="confirmBtn">Confirm reward</button>
+        <button id="cancelBtn">Cancel</button>
+      </div>
+    </section>
+    <section class="card wide">
+      <h2>Recent transactions (this browser tab)</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Type</th><th>From</th><th>To</th><th>CRS</th><th>Category</th><th>Hash</th><th>Status</th></tr></thead>
+        <tbody id="history"></tbody>
+      </table></div>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
